@@ -6,8 +6,15 @@ export default defineConfig({
   // public/(아이콘 등 정적 파일)은 srcDir이 아니라 프로젝트 루트 기준이다.
   srcDir: 'src',
 
+  // WXT 모듈: React(JSX) 변환 설정을 Vite에 추가한다.
+  modules: ['@wxt-dev/module-react'],
+
   // manifest.json 값. name/version/description 기본값은 package.json에서 온다.
   manifest: {
     name: 'ClipFlow',
+    //툴바 아이콘. 클릭하면 사이드 패널이 열린다(background.ts의 setPanelBehavior)
+    action: {
+      default_title: 'ClipFlow 열기',
+    },
   },
 });
