@@ -1,14 +1,19 @@
-// 확장 프로그램 실행 공간(content script ↔ background) 사이에서 주고받는 메시지 형식.
-// 보내는 쪽과 받는 쪽이 이 타입 하나를 함께 import해서 형식이 어긋나지 않게 한다.
+import { z } from 'zod';
+
+/** 저장할 수 있는 복사 텍스트 최대 길이(글자 수). 이보다 길면 거부한다. */
+export const MAX_CLIP_LENGTH = 100_000;
 
 /** 웹페이지에서 텍스트 복사가 감지됐을 때 content script → background로 보내는 메시지 */
-export type ClipCapturedMessage = {
+export const ClipCapturedMessageSchema = z.object({
   /** 메시지 종류를 구분하는 값. 받는 쪽은 이 값으로 어떤 메시지인지 판단한다. */
-  type: 'clip:captured';
+  type: z.literal('clip:captured'),
   /** 복사한 텍스트 */
-  text: string;
+  text: z.string().min(1).max(MAX_CLIP_LENGTH),
   /** 복사가 일어난 페이지 주소 */
-  sourceUrl: string;
+  sourceUrl: z.string(),
   /** 복사가 일어난 페이지 제목 */
-  sourceTitle: string;
-};
+  sourceTitle: z.string(),
+});
+
+/** 스키마에서 자동으로 만든 타입. 위 스키마와 항상 같은 모양이다. */
+export type ClipCapturedMessage = z.infer<typeof ClipCapturedMessageSchema>;
