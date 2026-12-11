@@ -1,3 +1,4 @@
+import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'wxt';
 
 // WXT 설정: https://wxt.dev/api/config.html
@@ -8,6 +9,10 @@ export default defineConfig({
 
   // WXT 모듈: React(JSX) 변환 설정을 Vite에 추가한다.
   modules: ['@wxt-dev/module-react'],
+
+  vite: () => ({
+    plugins: [tailwindcss()],
+  }),
 
   // manifest.json 값. name/version/description 기본값은 package.json에서 온다.
   manifest: {
