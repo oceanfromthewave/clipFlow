@@ -1,7 +1,7 @@
 {
   "name": "clipflow",
   "description": "웹에서 복사한 텍스트를 자동으로 기록하고 분류해 다시 쓸 수 있게 해 주는 클립보드 관리자",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -17,7 +17,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run --passWithNoTests",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
-    "test:e2e": "wxt build && playwright test"
+    "test:e2e": "wxt build && playwright test",
+    "assets": "wxt build && node scripts/generate-assets.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
