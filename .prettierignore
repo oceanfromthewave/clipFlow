@@ -1,0 +1,3 @@
+# Prettier는 .gitignore 항목을 자동 제외한다. 그 외 포맷하면 안 되는 파일만 적는다.
+pnpm-lock.yaml
+CLAUDE.md
