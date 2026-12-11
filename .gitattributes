@@ -1,0 +1,2 @@
+# 저장소에는 항상 LF로 저장 (Windows CRLF와 Prettier 충돌 방지)
+* text=auto eol=lf
