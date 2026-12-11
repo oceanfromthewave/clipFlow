@@ -1,60 +1,58 @@
+import { useLiveQuery } from 'dexie-react-hooks';
+import { Trash2 } from 'lucide-react';
+import ClipFilters from '@/components/ClipFilters';
 import ClipItem from '@/components/ClipItem';
-import type { Clip } from '@/types/clip';
-
-// TODO(Phase 5): IndexedDB에서 읽어 온 실제 데이터로 교체한다.
-const now = Date.now();
-const SAMPLE_CLIPS: Clip[] = [
-  {
-    id: 1,
-    text: 'https://developer.chrome.com/docs/extensions/reference/api/sidePanel?hl=ko#example-open-on-action-click',
-    hash: 'sample-1',
-    category: 'url',
-    sourceUrl: 'https://developer.chrome.com/docs/extensions',
-    sourceTitle: 'Chrome Extensions 문서',
-    copyCount: 3,
-    isFavorite: 1,
-    isPinned: 1,
-    createdAt: now - 60_000,
-    updatedAt: now - 60_000,
-  },
-  {
-    id: 2,
-    text: 'const total = items.reduce((sum, item) => sum + item.price, 0);\nconsole.log(total);',
-    hash: 'sample-2',
-    category: 'code',
-    sourceUrl: 'https://example.com/blog/reduce',
-    sourceTitle: '',
-    copyCount: 1,
-    isFavorite: 0,
-    isPinned: 0,
-    createdAt: now - 3_600_000,
-    updatedAt: now - 3_600_000,
-  },
-  {
-    id: 3,
-    text: 'hello@example.com',
-    hash: 'sample-3',
-    category: 'email',
-    sourceUrl: 'https://example.com/contact',
-    sourceTitle: '문의하기',
-    copyCount: 1,
-    isFavorite: 1,
-    isPinned: 0,
-    createdAt: now - 86_400_000,
-    updatedAt: now - 86_400_000,
-  },
-];
+import { filterClips, sortClips } from '@/core/filter';
+import { deleteAllClips } from '@/db/clips';
+import { db } from '@/db/db';
+import { useFilterStore } from '@/stores/filterStore';
 
 // 사이드 패널의 최상위 화면 컴포넌트
 export default function App() {
+  // DB가 바뀌면(background가 새 클립을 저장해도) 자동으로 다시 읽는다.
+  const clips = useLiveQuery(() => db.clips.toArray());
+  const { query, category, favoritesOnly } = useFilterStore();
+
+  function confirmDeleteAll() {
+    if (!window.confirm('저장된 기록을 모두 삭제할까요? 되돌릴 수 없습니다.')) return;
+    deleteAllClips().catch((error: unknown) => console.error('[ClipFlow] 전체 삭제 실패', error));
+  }
+
+  const visibleClips = clips
+    ? sortClips(filterClips(clips, { query, category, favoritesOnly }))
+    : [];
+
   return (
-    <main className="min-h-screen bg-gray-50 p-3">
-      <h1 className="mb-3 text-lg font-bold text-gray-900">ClipFlow</h1>
-      <ul className="space-y-2">
-        {SAMPLE_CLIPS.map((clip) => (
-          <ClipItem key={clip.id} clip={clip} />
-        ))}
-      </ul>
+    <main className="min-h-screen space-y-3 bg-gray-50 p-3">
+      <header className="flex items-center gap-2">
+        <h1 className="text-lg font-bold text-gray-900">ClipFlow</h1>
+        <span className="mr-auto text-xs text-gray-500">{clips?.length ?? 0}개</span>
+        <button
+          type="button"
+          onClick={confirmDeleteAll}
+          disabled={!clips?.length}
+          className="flex items-center gap-1 rounded px-2 py-1 text-xs text-gray-500 hover:bg-red-50 hover:text-red-600 disabled:pointer-events-none disabled:opacity-40"
+        >
+          <Trash2 className="size-3.5" />
+          전체 삭제
+        </button>
+      </header>
+
+      <ClipFilters />
+
+      {clips === undefined ? null : clips.length === 0 ? (
+        <p className="py-10 text-center text-sm text-gray-500">
+          웹페이지에서 텍스트를 복사하면 여기에 기록됩니다.
+        </p>
+      ) : visibleClips.length === 0 ? (
+        <p className="py-10 text-center text-sm text-gray-500">조건에 맞는 기록이 없습니다.</p>
+      ) : (
+        <ul className="space-y-2">
+          {visibleClips.map((clip) => (
+            <ClipItem key={clip.id} clip={clip} />
+          ))}
+        </ul>
+      )}
     </main>
   );
 }
