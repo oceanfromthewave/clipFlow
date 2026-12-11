@@ -12,7 +12,14 @@ export default defineBackground(() => {
 
   // 리스너는 반드시 여기서 "동기적으로" 바로 등록한다.
   // 서비스 워커는 쉬면 종료되고, 메시지가 오면 이 함수부터 다시 실행되기 때문이다.
-  browser.runtime.onMessage.addListener((message: unknown, _sender, sendResponse) => {
+  browser.runtime.onMessage.addListener((message: unknown, sender, sendResponse) => {
+    // 사용자가 시크릿 창 실행을 허용해도, 시크릿 창에서 복사한 내용은 기록하지 않는다.
+    // (시크릿 탭의 메시지도 같은 서비스 워커와 DB로 들어오므로 여기서 거른다.)
+    if (sender.tab?.incognito) {
+      sendResponse({ ok: true, result: 'skipped-incognito' });
+      return;
+    }
+
     // 받은 메시지는 모양을 알 수 없는 값(unknown)으로 보고, 스키마로 검증한 뒤에만 사용한다.
     const parsed = ClipCapturedMessageSchema.safeParse(message);
     if (!parsed.success) {
