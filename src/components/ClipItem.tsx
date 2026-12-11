@@ -56,7 +56,7 @@ export default function ClipItem({ clip }: ClipItemProps) {
       </div>
 
       {draft === null ? (
-        <p className="mt-1.5 line-clamp-3 text-sm whitespace-pre-wrap wrap-break-word text-gray-900">
+        <p className="mt-1.5 line-clamp-3 text-sm break-keep whitespace-pre-wrap wrap-break-word text-gray-900">
           {clip.text}
         </p>
       ) : (
