@@ -2,6 +2,8 @@
 
 웹에서 복사한 텍스트를 자동으로 기록·분류하고 다시 쓸 수 있게 해 주는 Chrome 확장 프로그램 (Manifest V3).
 
+**[Chrome 웹 스토어에서 설치하기](https://chromewebstore.google.com/detail/clipflow/mhbjikcammomfipbemajlpfjokjeickc)**
+
 ![스크린샷](store/screenshot-1.png)
 
 ## 기능
