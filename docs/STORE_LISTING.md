@@ -4,7 +4,7 @@
 
 ## 업로드 파일
 
-`pnpm zip` → `.output/clipflow-1.0.0-chrome.zip`
+`pnpm zip` → `.output/clipflow-1.0.1-chrome.zip`
 
 ## 스토어 등록정보
 

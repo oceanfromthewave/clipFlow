@@ -1,0 +1,7 @@
+{
+  "extName": { "message": "ClipFlow" },
+  "extDescription": {
+    "message": "웹에서 복사한 텍스트를 자동으로 기록하고 분류해 다시 쓸 수 있게 해 주는 클립보드 관리자"
+  },
+  "actionTitle": { "message": "ClipFlow 열기" }
+}

@@ -16,12 +16,15 @@ export default defineConfig({
 
   // manifest.json 값. name/version/description 기본값은 package.json에서 온다.
   manifest: {
-    name: 'ClipFlow',
+    // 이름·설명은 public/_locales/<언어>/messages.json에서 가져온다. (스토어에서 언어별 설명을 추가하려면 필요)
+    default_locale: 'ko',
+    name: '__MSG_extName__',
+    description: '__MSG_extDescription__',
     // sidePanel.setPanelBehavior가 Chrome 116부터 지원된다. (MAIN world content script는 111부터)
     minimum_chrome_version: '116',
     // 툴바 아이콘. 클릭하면 사이드 패널이 열린다(background.ts의 setPanelBehavior)
     action: {
-      default_title: 'ClipFlow 열기',
+      default_title: '__MSG_actionTitle__',
     },
   },
 });

@@ -1,0 +1,7 @@
+{
+  "extName": { "message": "ClipFlow" },
+  "extDescription": {
+    "message": "Clipboard history for the web: automatically saves what you copy, sorts it, and lets you find and reuse it. Local only."
+  },
+  "actionTitle": { "message": "Open ClipFlow" }
+}
