@@ -1,7 +1,7 @@
 {
   "name": "clipflow",
   "description": "웹에서 복사한 텍스트를 자동으로 기록하고 분류해 다시 쓸 수 있게 해 주는 클립보드 관리자",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "engines": {
