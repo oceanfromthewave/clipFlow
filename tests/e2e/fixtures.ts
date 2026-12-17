@@ -10,7 +10,11 @@ export const test = base.extend<{ context: BrowserContext; extensionId: string }
   context: async ({}, use) => {
     const context = await chromium.launchPersistentContext('', {
       channel: 'chromium', // 확장 프로그램은 headless shell이 아닌 Chromium에서만 로드된다.
-      args: [`--disable-extensions-except=${EXTENSION_PATH}`, `--load-extension=${EXTENSION_PATH}`],
+      args: [
+        '--lang=en-US', // UI 언어 고정: 시스템 언어와 무관하게 영어 문구로 검증한다.
+        `--disable-extensions-except=${EXTENSION_PATH}`,
+        `--load-extension=${EXTENSION_PATH}`,
+      ],
     });
     await use(context);
     await context.close();

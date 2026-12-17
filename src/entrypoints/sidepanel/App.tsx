@@ -14,7 +14,7 @@ export default function App() {
   const { query, category, favoritesOnly } = useFilterStore();
 
   function confirmDeleteAll() {
-    if (!window.confirm('저장된 기록을 모두 삭제할까요? 되돌릴 수 없습니다.')) return;
+    if (!window.confirm(browser.i18n.getMessage('confirmDeleteAll'))) return;
     deleteAllClips().catch((error: unknown) => console.error('[ClipFlow] 전체 삭제 실패', error));
   }
 
@@ -26,7 +26,9 @@ export default function App() {
     <main className="min-h-screen space-y-3 bg-gray-50 p-3">
       <header className="flex items-center gap-2">
         <h1 className="text-lg font-bold text-gray-900">ClipFlow</h1>
-        <span className="mr-auto text-xs text-gray-500">{clips?.length ?? 0}개</span>
+        <span className="mr-auto text-xs text-gray-500">
+          {browser.i18n.getMessage('clipCount', String(clips?.length ?? 0))}
+        </span>
         <button
           type="button"
           onClick={confirmDeleteAll}
@@ -34,7 +36,7 @@ export default function App() {
           className="flex items-center gap-1 rounded px-2 py-1 text-xs text-gray-500 hover:bg-red-50 hover:text-red-600 disabled:pointer-events-none disabled:opacity-40"
         >
           <Trash2 className="size-3.5" />
-          전체 삭제
+          {browser.i18n.getMessage('deleteAll')}
         </button>
       </header>
 
@@ -42,10 +44,12 @@ export default function App() {
 
       {clips === undefined ? null : clips.length === 0 ? (
         <p className="py-10 text-center text-sm text-gray-500">
-          웹페이지에서 텍스트를 복사하면 여기에 기록됩니다.
+          {browser.i18n.getMessage('emptyState')}
         </p>
       ) : visibleClips.length === 0 ? (
-        <p className="py-10 text-center text-sm text-gray-500">조건에 맞는 기록이 없습니다.</p>
+        <p className="py-10 text-center text-sm text-gray-500">
+          {browser.i18n.getMessage('noMatches')}
+        </p>
       ) : (
         <ul className="space-y-2">
           {visibleClips.map((clip) => (

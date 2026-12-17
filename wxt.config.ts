@@ -17,7 +17,7 @@ export default defineConfig({
   // manifest.json 값. name/version/description 기본값은 package.json에서 온다.
   manifest: {
     // 이름·설명은 public/_locales/<언어>/messages.json에서 가져온다. (스토어에서 언어별 설명을 추가하려면 필요)
-    default_locale: 'ko',
+    default_locale: 'en',
     name: '__MSG_extName__',
     description: '__MSG_extDescription__',
     // sidePanel.setPanelBehavior가 Chrome 116부터 지원된다. (MAIN world content script는 111부터)

@@ -4,7 +4,10 @@ import { deleteClip, toggleFavorite, togglePinned, updateClipText } from '@/db/c
 import type { Clip } from '@/types/clip';
 import { CATEGORY_META } from './categories';
 
-const dateFormat = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'short', timeStyle: 'short' });
+const dateFormat = new Intl.DateTimeFormat(browser.i18n.getUILanguage(), {
+  dateStyle: 'short',
+  timeStyle: 'short',
+});
 
 type ClipItemProps = {
   clip: Clip;
@@ -31,7 +34,7 @@ export default function ClipItem({ clip }: ClipItemProps) {
       await navigator.clipboard.writeText(clip.text);
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
-    }, '복사하지 못했습니다.');
+    }, browser.i18n.getMessage('errCopy'));
   }
 
   function saveDraft() {
@@ -41,9 +44,11 @@ export default function ClipItem({ clip }: ClipItemProps) {
       if (result === 'updated') setDraft(null);
       else
         setError(
-          result === 'duplicate' ? '같은 내용의 기록이 이미 있습니다.' : '내용을 입력하세요.',
+          result === 'duplicate'
+            ? browser.i18n.getMessage('errDuplicate')
+            : browser.i18n.getMessage('errEmpty'),
         );
-    }, '저장하지 못했습니다.');
+    }, browser.i18n.getMessage('errSave'));
   }
 
   return (
@@ -70,7 +75,7 @@ export default function ClipItem({ clip }: ClipItemProps) {
             }}
             autoFocus
             rows={4}
-            aria-label="기록 수정"
+            aria-label={browser.i18n.getMessage('editClip')}
             className="w-full rounded-md border border-gray-300 p-2 text-sm outline-none focus:border-blue-500"
           />
           <div className="flex justify-end gap-1.5 text-xs">
@@ -79,14 +84,14 @@ export default function ClipItem({ clip }: ClipItemProps) {
               onClick={() => setDraft(null)}
               className="rounded px-2 py-1 text-gray-600 hover:bg-gray-100"
             >
-              취소
+              {browser.i18n.getMessage('cancel')}
             </button>
             <button
               type="button"
               onClick={saveDraft}
               className="rounded bg-blue-600 px-2 py-1 text-white hover:bg-blue-700"
             >
-              저장
+              {browser.i18n.getMessage('save')}
             </button>
           </div>
         </div>
@@ -101,32 +106,37 @@ export default function ClipItem({ clip }: ClipItemProps) {
       <div className="mt-1.5 flex items-center gap-0.5 text-xs text-gray-400">
         <span className="mr-auto">
           {dateFormat.format(clip.updatedAt)}
-          {clip.copyCount > 1 && ` · ${clip.copyCount}회 복사`}
+          {clip.copyCount > 1 &&
+            ` · ${browser.i18n.getMessage('copyCount', String(clip.copyCount))}`}
         </span>
         <ActionButton
-          label={copied ? '복사됨' : '다시 복사'}
+          label={copied ? browser.i18n.getMessage('copied') : browser.i18n.getMessage('copy')}
           Icon={copied ? Check : Copy}
           onClick={copyAgain}
         />
         <ActionButton
-          label="즐겨찾기"
+          label={browser.i18n.getMessage('favorite')}
           Icon={Star}
           pressed={clip.isFavorite === 1}
           activeClass="fill-current text-yellow-500"
-          onClick={() => run(() => toggleFavorite(clip), '변경하지 못했습니다.')}
+          onClick={() => run(() => toggleFavorite(clip), browser.i18n.getMessage('errToggle'))}
         />
         <ActionButton
-          label="고정"
+          label={browser.i18n.getMessage('pin')}
           Icon={Pin}
           pressed={clip.isPinned === 1}
           activeClass="fill-current text-blue-600"
-          onClick={() => run(() => togglePinned(clip), '변경하지 못했습니다.')}
+          onClick={() => run(() => togglePinned(clip), browser.i18n.getMessage('errToggle'))}
         />
-        <ActionButton label="수정" Icon={Pencil} onClick={() => setDraft(clip.text)} />
         <ActionButton
-          label="삭제"
+          label={browser.i18n.getMessage('edit')}
+          Icon={Pencil}
+          onClick={() => setDraft(clip.text)}
+        />
+        <ActionButton
+          label={browser.i18n.getMessage('delete')}
           Icon={Trash2}
-          onClick={() => run(() => deleteClip(clip.id), '삭제하지 못했습니다.')}
+          onClick={() => run(() => deleteClip(clip.id), browser.i18n.getMessage('errDelete'))}
         />
       </div>
     </li>

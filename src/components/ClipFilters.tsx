@@ -18,8 +18,8 @@ export default function ClipFilters() {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="기록 검색"
-          aria-label="기록 검색"
+          placeholder={browser.i18n.getMessage('searchHistory')}
+          aria-label={browser.i18n.getMessage('searchHistory')}
           className="w-full py-1.5 text-sm outline-none"
         />
       </label>
@@ -27,10 +27,10 @@ export default function ClipFilters() {
         <select
           value={category}
           onChange={(event) => setCategory(event.target.value as ClipCategory | 'all')}
-          aria-label="카테고리"
+          aria-label={browser.i18n.getMessage('category')}
           className="min-w-0 flex-1 rounded-md border border-gray-300 bg-white px-2 py-1 text-sm"
         >
-          <option value="all">모든 카테고리</option>
+          <option value="all">{browser.i18n.getMessage('allCategories')}</option>
           {CATEGORY_OPTIONS.map(([value, { label }]) => (
             <option key={value} value={value}>
               {label}
@@ -41,7 +41,7 @@ export default function ClipFilters() {
           type="button"
           onClick={toggleFavoritesOnly}
           aria-pressed={favoritesOnly}
-          aria-label="즐겨찾기만 보기"
+          aria-label={browser.i18n.getMessage('favoritesOnlyLabel')}
           className={`flex items-center gap-1 rounded-md border px-2 py-1 text-sm ${
             favoritesOnly
               ? 'border-yellow-400 bg-yellow-50 text-yellow-700'
@@ -49,7 +49,7 @@ export default function ClipFilters() {
           }`}
         >
           <Star className={`size-4 ${favoritesOnly ? 'fill-current' : ''}`} />
-          즐겨찾기
+          {browser.i18n.getMessage('favorites')}
         </button>
       </div>
     </div>

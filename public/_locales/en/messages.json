@@ -1,7 +1,117 @@
 {
-  "extName": { "message": "ClipFlow" },
+  "extName": {
+    "message": "ClipFlow"
+  },
   "extDescription": {
     "message": "Clipboard history for the web: automatically saves what you copy, sorts it, and lets you find and reuse it. Local only."
   },
-  "actionTitle": { "message": "Open ClipFlow" }
+  "actionTitle": {
+    "message": "Open ClipFlow"
+  },
+  "searchHistory": {
+    "message": "Search history"
+  },
+  "category": {
+    "message": "Category"
+  },
+  "allCategories": {
+    "message": "All categories"
+  },
+  "favoritesOnlyLabel": {
+    "message": "Show favorites only"
+  },
+  "favorites": {
+    "message": "Favorites"
+  },
+  "catUrl": {
+    "message": "Link"
+  },
+  "catEmail": {
+    "message": "Email"
+  },
+  "catPhone": {
+    "message": "Phone"
+  },
+  "catCode": {
+    "message": "Code"
+  },
+  "catNumber": {
+    "message": "Number"
+  },
+  "catText": {
+    "message": "Text"
+  },
+  "editClip": {
+    "message": "Edit clip"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "copyCount": {
+    "message": "Copied $COUNT$ times",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "copy": {
+    "message": "Copy again"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "favorite": {
+    "message": "Favorite"
+  },
+  "pin": {
+    "message": "Pin"
+  },
+  "edit": {
+    "message": "Edit"
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "errCopy": {
+    "message": "Could not copy."
+  },
+  "errSave": {
+    "message": "Could not save."
+  },
+  "errDuplicate": {
+    "message": "A clip with the same content already exists."
+  },
+  "errEmpty": {
+    "message": "Enter some text."
+  },
+  "errToggle": {
+    "message": "Could not update."
+  },
+  "errDelete": {
+    "message": "Could not delete."
+  },
+  "confirmDeleteAll": {
+    "message": "Delete all saved clips? This cannot be undone."
+  },
+  "clipCount": {
+    "message": "$COUNT$ clips",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteAll": {
+    "message": "Delete all"
+  },
+  "emptyState": {
+    "message": "Text you copy on a web page will appear here."
+  },
+  "noMatches": {
+    "message": "No clips match."
+  }
 }
